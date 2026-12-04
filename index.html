@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Join Telegram — Vishv Book Publication</title>
+  <title>Official website</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Meta Pixel Code -->
@@ -78,53 +78,3 @@
         class="px-3 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition"
       >
         Pause
-      </button>
-    </div>
-  </div>
-
-  <script>
-    const TARGET_URL = "https://t.me/+4IJt8pwAscE0NTQ1";
-    let seconds = 15;
-    let isPaused = false;
-    let eventFired = false;
-
-    const timerEl = document.getElementById("timer");
-    const toggleBtn = document.getElementById("toggle-btn");
-
-    function fireSubscribeAndRedirect() {
-      if (!eventFired) {
-        eventFired = true;
-        if (typeof fbq === "function") {
-          fbq('track', 'Subscribe');
-        }
-      }
-      setTimeout(() => {
-        window.location.href = TARGET_URL;
-      }, 300);
-    }
-
-    function handleRedirect(e) {
-      if (e) e.preventDefault();
-      clearInterval(countdown);
-      fireSubscribeAndRedirect();
-    }
-
-    const countdown = setInterval(() => {
-      if (isPaused) return;
-
-      seconds--;
-      timerEl.textContent = seconds;
-
-      if (seconds <= 0) {
-        clearInterval(countdown);
-        fireSubscribeAndRedirect();
-      }
-    }, 1000);
-
-    function toggleRedirect() {
-      isPaused = !isPaused;
-      toggleBtn.textContent = isPaused ? "Resume" : "Pause";
-    }
-  </script>
-</body>
-</html>
